@@ -6,3 +6,4 @@ blob-report/
 reports/
 playwright/.auth/
 .DS_Store
+evidence/flaky/

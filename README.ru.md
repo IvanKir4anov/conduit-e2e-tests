@@ -37,6 +37,7 @@ npm test
 
 ## Документация
 
+- [Демо ретраев Playwright](demo/flaky/README.md) сравнивает трейс первого падения и трейс успешной повторной попытки.
 - [docs/decisions.md](docs/decisions.md): инженерные решения и их цена (на английском).
 - [docs/stability.md](docs/stability.md): политика работы с нестабильными тестами и карантин.
 - [CONTRIBUTING.md](CONTRIBUTING.md): как писать тесты и чек-лист ревью.

@@ -3,7 +3,16 @@ import playwright from 'eslint-plugin-playwright';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  { ignores: ['node_modules/', 'playwright-report/', 'test-results/', 'blob-report/', 'reports/'] },
+  {
+    ignores: [
+      'node_modules/',
+      'playwright-report/',
+      'test-results/',
+      'blob-report/',
+      'reports/',
+      'evidence/flaky/',
+    ],
+  },
   ...tseslint.configs.recommended,
   {
     files: ['tests/**/*.ts', 'src/**/*.ts'],

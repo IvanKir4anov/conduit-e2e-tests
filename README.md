@@ -195,6 +195,7 @@ Page Objects in this repository were written for this project. See
 
 ## Documentation
 
+- [Playwright retry demo](demo/flaky/README.en.md) compares the trace of the initial failure with the trace of a successful retry.
 - [docs/decisions.md](docs/decisions.md): engineering decisions with their trade-offs, including
   measured CI timings and why the suite is not sharded yet.
 - [docs/stability.md](docs/stability.md): how flaky tests are detected, fixed and quarantined.
