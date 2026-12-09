@@ -38,14 +38,15 @@ jobs:
       - uses: ./.github/actions/start-app
 
       # Smoke runs first as a quick gate: if the critical path is broken, regression is skipped.
+      # Playwright clears its output directory on each invocation. Keep raw artifacts per suite.
       - name: Run smoke tests
-        run: npm run test:smoke
+        run: npm run test:smoke -- --output=test-results/smoke
         env:
           PW_HTML_REPORT: reports/smoke-html
           PW_JSON_REPORT: reports/smoke.json
 
       - name: Run regression tests
-        run: npm run test:regression
+        run: npm run test:regression -- --output=test-results/regression
         env:
           PW_HTML_REPORT: reports/regression-html
           PW_JSON_REPORT: reports/regression.json
@@ -54,7 +55,7 @@ jobs:
       - name: Run quarantined tests (non-blocking)
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: npm run test:quarantine
+        run: npm run test:quarantine -- --output=test-results/quarantine
         env:
           PW_HTML_REPORT: reports/quarantine-html
           PW_JSON_REPORT: reports/quarantine.json
