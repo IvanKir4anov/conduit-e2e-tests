@@ -1,0 +1,90 @@
+diff --git a/Directory.Packages.props b/Directory.Packages.props
+index 8fefb2e..6ae425a 100644
+--- a/Directory.Packages.props
++++ b/Directory.Packages.props
+@@ -21,6 +21,7 @@
+     <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+     <PackageVersion Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
++    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+     <PackageVersion Include="xunit" Version="2.9.3" />
+     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+   </ItemGroup>
+diff --git a/src/Conduit/Conduit.csproj b/src/Conduit/Conduit.csproj
+index 1fbafb0..4414380 100644
+--- a/src/Conduit/Conduit.csproj
++++ b/src/Conduit/Conduit.csproj
+@@ -8,6 +8,7 @@
+     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+     <!-- Pin SqlClient's transitive dependency to a security-patched release. -->
+     <PackageReference Include="System.Security.Cryptography.Pkcs" />
++    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+     <PackageReference Include="Serilog" />
+     <PackageReference Include="Serilog.Extensions.Logging" />
+diff --git a/src/Conduit/packages.lock.json b/src/Conduit/packages.lock.json
+index d9d8211..704c3a5 100644
+--- a/src/Conduit/packages.lock.json
++++ b/src/Conduit/packages.lock.json
+@@ -38,6 +38,12 @@
+           "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.19.2"
+         }
+       },
++      "Microsoft.Bcl.Cryptography": {
++        "type": "Direct",
++        "requested": "[10.0.16, )",
++        "resolved": "10.0.16",
++        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
++      },
+       "Microsoft.EntityFrameworkCore.Design": {
+         "type": "Direct",
+         "requested": "[10.0.14, )",
+@@ -165,11 +171,6 @@
+         "resolved": "8.0.0",
+         "contentHash": "3WA9q9yVqJp222P3x1wYIGDAkpjAku0TMUaaQV22g6L67AI0LdOIrVS7Ht2vJfLHGSPVuqN94vIr15qn+HEkHw=="
+       },
+-      "Microsoft.Bcl.Cryptography": {
+-        "type": "Transitive",
+-        "resolved": "10.0.2",
+-        "contentHash": "LG9Yll3B5aNpxv0+D47g6LiOiKBIlodhcHdQwcYzo8VeexFLGqx5ymetmA2aBRyo9cCcWsQWrFsdbsr8LvmWDw=="
+-      },
+       "Microsoft.Build.Framework": {
+         "type": "Transitive",
+         "resolved": "18.0.2",
+diff --git a/tests/Conduit.IntegrationTests/packages.lock.json b/tests/Conduit.IntegrationTests/packages.lock.json
+index c09378a..1c262b4 100644
+--- a/tests/Conduit.IntegrationTests/packages.lock.json
++++ b/tests/Conduit.IntegrationTests/packages.lock.json
+@@ -81,11 +81,6 @@
+         "resolved": "8.0.0",
+         "contentHash": "3WA9q9yVqJp222P3x1wYIGDAkpjAku0TMUaaQV22g6L67AI0LdOIrVS7Ht2vJfLHGSPVuqN94vIr15qn+HEkHw=="
+       },
+-      "Microsoft.Bcl.Cryptography": {
+-        "type": "Transitive",
+-        "resolved": "10.0.2",
+-        "contentHash": "LG9Yll3B5aNpxv0+D47g6LiOiKBIlodhcHdQwcYzo8VeexFLGqx5ymetmA2aBRyo9cCcWsQWrFsdbsr8LvmWDw=="
+-      },
+       "Microsoft.CodeCoverage": {
+         "type": "Transitive",
+         "resolved": "18.11.0",
+@@ -716,6 +711,7 @@
+           "FluentValidation.DependencyInjectionExtensions": "[12.2.0, )",
+           "Mediator.Abstractions": "[3.0.2, )",
+           "Microsoft.AspNetCore.Authentication.JwtBearer": "[10.0.14, )",
++          "Microsoft.Bcl.Cryptography": "[10.0.16, )",
+           "Microsoft.EntityFrameworkCore.SqlServer": "[10.0.14, )",
+           "Microsoft.EntityFrameworkCore.Sqlite": "[10.0.14, )",
+           "Riok.Mapperly": "[4.3.1, )",
+@@ -761,6 +757,12 @@
+           "Microsoft.IdentityModel.Protocols.OpenIdConnect": "8.19.2"
+         }
+       },
++      "Microsoft.Bcl.Cryptography": {
++        "type": "CentralTransitive",
++        "requested": "[10.0.16, )",
++        "resolved": "10.0.16",
++        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
++      },
+       "Microsoft.EntityFrameworkCore.Sqlite": {
+         "type": "CentralTransitive",
+         "requested": "[10.0.14, )",

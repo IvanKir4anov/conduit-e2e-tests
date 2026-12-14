@@ -2,8 +2,9 @@
 
 This repository contains only the end-to-end test suite and the Docker setup around it.
 The application under test is **not** included: its source code is fetched from the upstream
-repositories at pinned commits during `docker compose build` and is used unmodified, except for
-one line in the Angular frontend (the API base URL, see README).
+repositories at pinned commits during `docker compose build` and the build applies two changes.
+It pins Microsoft.Bcl.Cryptography in the backend project and lock files and rewrites the
+Angular API base URL (see README).
 
 The Angular project also ships its own Playwright tests. They are not used or copied here; every
 test, fixture and page object in this repository was written for this project.
