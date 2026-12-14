@@ -4,7 +4,9 @@ services:
   backend:
     # Upstream ASP.NET Core RealWorld API, built from a pinned commit.
     build:
-      context: https://github.com/realworld-apps/aspnetcore-realworld-example-app.git#9345f18abf36b778abe2f290467ba432bf1f7e5c
+      context: ./docker/backend
+      additional_contexts:
+        upstream: https://github.com/realworld-apps/aspnetcore-realworld-example-app.git#9345f18abf36b778abe2f290467ba432bf1f7e5c
     environment:
       # Provided by .env, which `npm run env:up` creates; env-up refuses to start without it.
       - Jwt__SigningKey=${Jwt__SigningKey:-}

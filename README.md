@@ -21,7 +21,7 @@ suite controls. A red build should always mean a real problem.
 
 ## Quick start
 
-Requirements: Node.js 22+, Docker with Compose v2.
+Requirements: Node.js 22+, Docker with Compose support for `additional_contexts`.
 
 ```bash
 npm ci
@@ -183,7 +183,13 @@ The app's code is not part of this repository. It is built from upstream at pinn
 | Backend  | [aspnetcore-realworld-example-app](https://github.com/realworld-apps/aspnetcore-realworld-example-app) | `9345f18` |
 | Frontend | [angular-realworld-example-app](https://github.com/realworld-apps/angular-realworld-example-app)       | `d426ec8` |
 
-There is one change to upstream code. The frontend calls the public demo API
+The backend build applies [a dependency patch](docker/backend/crypto.patch) before locked
+restore. It pins Microsoft.Bcl.Cryptography to 10.0.16 to address
+[GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg). NuGet audit stays
+enabled. Once upstream ships a fixed version, point the Compose build context back to the
+updated Git commit and remove `docker/backend`.
+
+The frontend calls the public demo API
 (`https://api.realworld.show/api`), and the Docker build rewrites that base to the same-origin
 `/api`, which nginx proxies to the local backend. The build fails if the original line is not
 found, if the patched line is missing, or if the public URL is still present in the build output.
